@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista del presentador · Diversey 2027+</title>
+<style>
+  :root { --navy: #0B2545; --teal: #13A89E; --ice: #EEF4F8; --ink: #1B2733; --slate: #5A6B7B; --line: #D5DDE5; --amber: #E9A23B; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 16px/1.5 "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; display: grid; grid-template-rows: auto 1fr; }
+  header { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 18px; padding: 10px 20px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; flex: 1 1 auto; }
+  #clock { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  #clock.warn { color: var(--amber); } #clock.over { color: #FF8A73; }
+  #status { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #C8553D; white-space: nowrap; }
+  #status.ok { background: var(--teal); }
+  button { font: 600 15px "Segoe UI", Calibri, Arial, sans-serif; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); padding: 9px 14px; cursor: pointer; min-height: 42px; white-space: nowrap; }
+  button.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  header button { background: rgba(255,255,255,.12); color: #fff; border-color: transparent; min-height: 36px; padding: 6px 12px; font-size: 14px; }
+  header button:hover { background: rgba(255,255,255,.22); }
+  button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; overflow: hidden; }
+  #notes { padding: 22px 28px; overflow-y: auto; }
+  #meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .tag { font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--ice); color: var(--navy); }
+  .tag.me { background: var(--teal); color: #fff; }
+  .tag.other { background: var(--amber); color: var(--navy); }
+  #ntitle { font-size: 26px; line-height: 1.2; margin: 6px 0 14px; color: var(--navy); }
+  #ntext p { font-size: 21px; line-height: 1.55; margin: 0 0 14px; max-width: 60ch; }
+  #naction { font-size: 16px; color: var(--slate); font-style: italic; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
+  #demo { margin-top: 16px; padding: 14px 16px; background: var(--ice); border-radius: 10px; display: none; }
+  #demo h3 { margin: 0 0 6px; font-size: 16px; color: var(--teal); }
+  #demo p { font-size: 18px; margin: 0 0 8px; }
+  aside { background: var(--ice); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+  .lbl { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+  #cur { width: 100%; aspect-ratio: 16/9; display: block; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.15); background: #fff; }
+  #nxt { width: 55%; aspect-ratio: 16/9; display: block; border-radius: 6px; opacity: .9; background: #fff; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row .big { flex: 1; font-size: 18px; min-height: 52px; }
+  #count { font-size: 15px; font-weight: 600; color: var(--navy); }
+  #help { font-size: 13px; color: var(--slate); }
+  #guide { position: fixed; inset: 0; background: rgba(11,37,69,.94); color: #fff; display: none; align-items: center; justify-content: center; z-index: 9; padding: 20px; }
+  #guide.open { display: flex; }
+  #guide div { max-width: 620px; background: var(--navy); border-radius: 14px; padding: 26px 30px; line-height: 1.6; }
+  #guide h2 { margin: 0 0 10px; } #guide ol { padding-left: 1.2em; } #guide li { margin-bottom: 8px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vista del presentador · Diversey 2027+</h1>
+  <span id="status">Ventana de presentación sin abrir</span>
+  <button id="open" type="button">Abrir ventana para compartir</button>
+  <span id="clock" aria-live="off">00:00</span>
+  <button id="tStart" type="button">Iniciar</button>
+  <button id="tReset" type="button">Reiniciar</button>
+  <button id="gBtn" type="button">Cómo usar</button>
+</header>
+<main>
+  <section id="notes" aria-live="polite">
+    <div id="meta"><span class="tag" id="ntime"></span><span class="tag" id="nwho"></span></div>
+    <h2 id="ntitle"></h2>
+    <div id="ntext"></div>
+    <div id="naction"></div>
+    <div id="demo"><h3>Demo en vivo</h3><div id="demoText"></div></div>
+  </section>
+  <aside>
+    <div><div class="lbl">Se está mostrando · <span id="count">1 / 21</span></div><img id="cur" alt="Diapositiva actual"></div>
+    <div class="row">
+      <button class="big" id="prev" type="button">◀ Anterior</button>
+      <button class="big primary" id="next" type="button">Siguiente ▶</button>
+    </div>
+    <div class="row">
+      <button id="sim" type="button">Abrir simulador</button>
+      <button id="cams" type="button">Ocultar cámaras</button>
+      <button id="lay" type="button">Cambiar diseño</button>
+    </div>
+    <div><div class="lbl">Siguiente</div><img id="nxt" alt="Diapositiva siguiente"></div>
+    <div id="help">Teclado: → / Espacio siguiente · ← anterior · número + Enter para saltar (p. ej. 19 Enter) · S simulador</div>
+  </aside>
+</main>
+
+<div id="guide" role="dialog" aria-label="Cómo usar la vista del presentador"><div>
+  <h2>Cómo presentar en Teams</h2>
+  <ol>
+    <li>Pulsa <b>«Abrir ventana para compartir»</b>. Se abre una ventana aparte con la presentación y las cámaras.</li>
+    <li>En Teams: <b>Compartir → Ventana</b> y elige la ventana <b>«Diversey 2027+ · Presentación»</b>. No compartas la pantalla completa.</li>
+    <li>Pon esta vista del presentador encima o a un lado. El público solo ve la ventana compartida, nunca tus notas.</li>
+    <li>No minimices la ventana compartida (puede quedar detrás de esta). Si la minimizas, Teams deja de enviarla.</li>
+    <li>Pasa las diapositivas desde aquí con los botones o las flechas del teclado.</li>
+  </ol>
+  <button class="primary" id="gClose" type="button">Entendido</button>
+</div></div>
+
+<script>
+{
+  const N = 21, src = (i) => `slides/s-${String(i).padStart(2, "0")}.jpg?v=4`;
+  let i = 1, NOTES = {}, typed = "", t0 = null, acc = 0, tick, simOpen = false, camsOn = true, presWin = null, lastPing = 0;
+  const $ = (id) => document.getElementById(id);
+  const ch = new BroadcastChannel("diversey-pres");
+  const send = (m) => ch.postMessage(m);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function render() {
+    $("cur").src = src(i);
+    if (i < N) { $("nxt").src = src(i + 1); $("nxt").style.visibility = "visible"; } else $("nxt").style.visibility = "hidden";
+    $("count").textContent = `${i} / ${N}`;
+    const n = NOTES[String(i)] || {};
+    $("ntime").textContent = n.tiempo || "";
+    const who = n.quien || "";
+    $("nwho").textContent = who;
+    $("nwho").className = "tag " + (/Leonardo/.test(who) ? "me" : /Jefferson/.test(who) ? "other" : "");
+    $("ntitle").textContent = `${i} · ${n.titulo || ""}`;
+    $("ntext").innerHTML = (n.texto || []).map((p) => `<p>${esc(p)}</p>`).join("");
+    $("naction").textContent = n.accion ? "Acción: " + n.accion : "";
+    const d = n.demo;
+    $("demo").style.display = d ? "block" : "none";
+    if (d) $("demoText").innerHTML = d.texto.map((p) => `<p>${esc(p)}</p>`).join("") + `<p style="font-size:15px;color:#5A6B7B"><i>${esc(d.accion)}</i></p>`;
+    $("sim").textContent = simOpen ? "Cerrar simulador" : "Abrir simulador";
+    $("cams").textContent = camsOn ? "Ocultar cámaras" : "Mostrar cámaras";
+  }
+  function go(n) { i = Math.min(N, Math.max(1, n)); send({ cmd: "go", i }); if (!t0 && acc === 0 && i > 1) startT(); render(); }
+
+  ch.onmessage = ({ data }) => {
+    if (!data.state) return;
+    lastPing = Date.now();
+    i = data.state.i; simOpen = data.state.sim; camsOn = data.state.cams;
+    render(); status();
+  };
+  function status() {
+    const ok = Date.now() - lastPing < 6000;
+    $("status").textContent = ok ? "Ventana de presentación conectada" : "Ventana de presentación sin abrir";
+    $("status").classList.toggle("ok", ok);
+  }
+  setInterval(() => { send({ cmd: "ping" }); status(); }, 2500);
+
+  // Cronómetro (meta: 15:00; ámbar desde 13:00, rojo desde 15:00)
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function draw() {
+    const s = acc + (t0 ? (Date.now() - t0) / 1000 : 0);
+    $("clock").textContent = fmt(s);
+    $("clock").className = s >= 900 ? "over" : s >= 780 ? "warn" : "";
+  }
+  function startT() { if (t0) { acc += (Date.now() - t0) / 1000; t0 = null; $("tStart").textContent = "Continuar"; } else { t0 = Date.now(); $("tStart").textContent = "Pausar"; } }
+  $("tStart").onclick = startT;
+  $("tReset").onclick = () => { t0 = null; acc = 0; $("tStart").textContent = "Iniciar"; draw(); };
+  tick = setInterval(draw, 500);
+
+  $("open").onclick = () => {
+    presWin = window.open(`index.html?control=1#${i}`, "diversey-pres-window", "popup,width=1280,height=760");
+    if (!presWin) alertBox();
+  };
+  function alertBox() { $("status").textContent = "El navegador bloqueó la ventana: permite las ventanas emergentes"; }
+  $("prev").onclick = () => go(i - 1);
+  $("next").onclick = () => go(i + 1);
+  $("sim").onclick = () => { simOpen = !simOpen; send({ cmd: "sim", open: simOpen }); render(); };
+  $("cams").onclick = () => { send({ cmd: "cams" }); };
+  $("lay").onclick = () => send({ cmd: "layout" });
+  $("gBtn").onclick = () => $("guide").classList.add("open");
+  $("gClose").onclick = () => $("guide").classList.remove("open");
+
+  addEventListener("keydown", (e) => {
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) { typed += k; return; }
+    if (k === "Enter" && typed) { e.preventDefault(); go(parseInt(typed, 10)); typed = ""; return; }
+    if (e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) { e.preventDefault(); e.target.blur(); if (k === " ") go(i + 1); return; }
+    typed = "";
+    if (["ArrowRight", "PageDown", " ", "ArrowDown"].includes(k)) { e.preventDefault(); go(i + 1); }
+    else if (["ArrowLeft", "PageUp", "ArrowUp"].includes(k)) { e.preventDefault(); go(i - 1); }
+    else if (k.toLowerCase() === "s") $("sim").click();
+  });
+
+  fetch("notas.json?v=1").then((r) => r.json()).then((d) => { NOTES = d; render(); }).catch(() => { $("ntitle").textContent = "No se pudieron cargar las notas: recarga la página."; });
+  render(); draw(); status();
+  $("guide").classList.add("open");
+}
+</script>
+</body>
+</html>

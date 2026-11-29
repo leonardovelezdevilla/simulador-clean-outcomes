@@ -123,6 +123,17 @@
     for (const [el, k] of [[camJ, "J"], [camL, "L"]]) { el.style.left = isFull ? POS[pos][k][0] + "%" : ""; el.style.top = isFull ? POS[pos][k][1] + "%" : ""; }
   }
   function layout() { stage.classList.toggle("full"); stage.classList.toggle("pres"); placeCam(); }
+  const CONTROLLED = new URLSearchParams(location.search).has("control");
+  if (CONTROLLED) bar.style.display = "none";
+  let ch = null; try { ch = new BroadcastChannel("diversey-pres"); } catch (e) {}
+  const announce = () => ch && ch.postMessage({ state: { i, sim: sim.classList.contains("open"), cams: !camL.classList.contains("hidden"), full: stage.classList.contains("full") } });
+  if (ch) ch.onmessage = ({ data }) => {
+    if (data.cmd === "go") show(data.i);
+    else if (data.cmd === "sim") toggleSim(data.open);
+    else if (data.cmd === "cams") toggleCams();
+    else if (data.cmd === "layout") layout();
+    announce();
+  };
   function show(n) {
     i = Math.min(N, Math.max(1, n));
     img.src = src(i);
@@ -130,13 +141,15 @@
     const sp = SPEAKER[i];
     for (const [k, c, n] of [["L", camL, "nameL"], ["J", camJ, "nameJ"]]) { c.classList.toggle("active", sp === k); document.getElementById(n).classList.toggle("active", sp === k); }
     simBtn.classList.toggle("show", i === SIM_SLIDE && !sim.classList.contains("open"));
-    try { history.replaceState(null, "", "#" + i); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + i); } catch (e) {}
+    if (typeof announce === "function") announce();
   }
   function toggleSim(force) {
     const open = force ?? !sim.classList.contains("open");
     if (open && !sim.querySelector("iframe").src) sim.querySelector("iframe").src = SIM_URL;
     sim.classList.toggle("open", open);
     simBtn.classList.toggle("show", !open && i === SIM_SLIDE);
+    announce();
   }
   function full() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
   function wake() { bar.classList.add("show"); clearTimeout(hideT); hideT = setTimeout(() => bar.classList.remove("show"), 2200); }
@@ -176,7 +189,8 @@
   fit();
   placeCam();
   show(parseInt(location.hash.slice(1), 10) || 1);
-  wake();
+  if (!CONTROLLED) wake();
+  announce();
 }
 </script>
 </body>
