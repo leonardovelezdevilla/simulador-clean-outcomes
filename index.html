@@ -15,7 +15,9 @@
   header { background: var(--navy); color: #fff; padding: 28px 40px 26px; }
   header h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
   header p { margin: 0; color: #C9D6E2; font-size: 16px; max-width: 70ch; }
-  main { display: grid; grid-template-columns: 340px 1fr; gap: 0; min-height: calc(100vh - 110px); }
+  header .meta { display: flex; flex-wrap: wrap; gap: 6px 36px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px; color: #fff; }
+  header .meta b { display: block; color: #5FD3C9; font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 0; min-height: calc(100vh - 180px); }
   aside { background: var(--ice); padding: 26px 28px; }
   aside h2 { font-size: 17px; margin: 0 0 4px; color: var(--navy); }
   aside .hint { font-size: 13.5px; color: var(--slate); margin: 0 0 18px; line-height: 1.4; }
@@ -57,6 +59,11 @@
 <header>
   <h1>Simulador Clean Outcomes: ¿cuánto valor crea Diversey entre 2027 y 2031?</h1>
   <p>Mueve una palanca y el modelo vuelve a correr 10.000 escenarios Monte Carlo al instante. Compara la propuesta con seguir como hoy: el Internet of Clean como accesorio, sin cobrar el resultado.</p>
+  <div class="meta">
+    <div><b>Curso</b>Simulación de Sistemas</div>
+    <div><b>Docente</b>Catedrático Rodolfo Cubas Agreda</div>
+    <div><b>Estudiantes</b>Bonifaz Arenas, Midory · Cabello Herrera, Jefferson · Palacios Solis, Kristel · Marino García, Alexia · Vélez de Villa Granda, Leonardo</div>
+  </div>
 </header>
 <main>
   <aside>
@@ -89,7 +96,7 @@
         <div class="legend"><span><i style="background:#C8553D"></i>Inversión neta</span><span><i style="background:#0B2545"></i>Caja positiva</span></div>
       </figure>
     </div>
-    <p class="note">Modelo: adopción con curva de Bass, economía por sitio (suscripción, fee por resultado, químico retenido, venta cruzada de agua, robots como servicio, menos químico canibalizado) y costos de plataforma. WACC 9 %, valor terminal con crecimiento de 2 % (descuenta la renovación del hardware). Los resultados pueden diferir ±2 % del informe por el muestreo aleatorio. Supuestos basados en el caso IESE SI-202, Diversey (SEC, 2022), Ecolab (2025-2026) y OMS (2024). Elaborado por Leonardo Vélez De Villa.</p>
+    <p class="note">Modelo: adopción con curva de Bass, economía por sitio (suscripción, cuota por resultado, químico retenido, venta cruzada de agua, robots como servicio, menos químico canibalizado) y costos de plataforma. WACC 9 %, valor terminal con crecimiento de 2 % (descuenta la renovación del hardware). Los resultados pueden diferir ±2 % del informe por el muestreo aleatorio. Supuestos basados en el caso IESE SI-202, Diversey (SEC, 2022), Ecolab (2025-2026) y OMS (2024). Curso Simulación de Sistemas · Docente: Catedrático Rodolfo Cubas Agreda.</p>
   </section>
 </main>
 <script>
@@ -105,7 +112,7 @@ const LEVERS = [
   { k: "B_p", name: "Velocidad de adopción", min: 0.008, max: 0.05, step: 0.001, fmt: (v) => (v * 100).toFixed(1).replace(".", ",") + " %", help: "Sitios que se suman cada año por la acción comercial (coeficiente p de Bass)" },
   { k: "B_q", name: "Efecto boca a boca", min: 0.1, max: 0.6, step: 0.01, fmt: (v) => v.toFixed(2).replace(".", ","), help: "Cuánto empuja la adopción de unos clientes a otros (coeficiente q)" },
   { k: "B_arpu", name: "Precio plataforma", min: 0.0015, max: 0.007, step: 0.0001, fmt: (v) => Math.round(v * 1e6 / 12) + " USD/mes", help: "Suscripción a Connect + Hygiene Copilot" },
-  { k: "capt", name: "Captura del ahorro del cliente", min: 0.05, max: 0.45, step: 0.01, fmt: (v) => Math.round(v * 100) + " %", help: "Parte del ahorro en horas, agua y energía cobrada como fee" },
+  { k: "capt", name: "Captura del ahorro del cliente", min: 0.05, max: 0.45, step: 0.01, fmt: (v) => Math.round(v * 100) + " %", help: "Parte del ahorro en horas, agua y energía cobrada como cuota" },
   { k: "B_churn", name: "Fuga anual de clientes digitales", min: 0.02, max: 0.25, step: 0.01, fmt: (v) => Math.round(v * 100) + " %", help: "Clientes que abandonan la plataforma cada año" },
   { k: "B_fijo", name: "Costo fijo de plataforma", min: 15, max: 80, step: 1, fmt: (v) => v + " M USD/año", help: "Equipo de datos e IA, nube, soporte" },
   { k: "B_inv", name: "Inversión inicial 2027", min: 20, max: 150, step: 5, fmt: (v) => v + " M USD", help: "Plataforma, modelo comercial, integración y pilotos" },

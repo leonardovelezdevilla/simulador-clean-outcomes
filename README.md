@@ -6,4 +6,6 @@ Simulador Monte Carlo interactivo de la estrategia «Clean Outcomes» (caso IESE
 - 10.000 escenarios por estrategia, curva de adopción de Bass, VAN con WACC 9 % y valor terminal.
 - Página estática de un solo archivo (`index.html`), sin dependencias.
 
-Autor: Leonardo Vélez De Villa.
+Curso: Simulación de Sistemas · Docente: Catedrático Rodolfo Cubas Agreda
+
+Estudiantes: Bonifaz Arenas, Midory · Cabello Herrera, Jefferson · Palacios Solis, Kristel · Marino García, Alexia · Vélez de Villa Granda, Leonardo
