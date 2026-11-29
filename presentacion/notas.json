@@ -171,6 +171,37 @@
   "accion": "Mirar a la cámara. Silencio de dos segundos antes de «Gracias»."
  },
  "17": {
+  "titulo": "Preguntas propuestas (portada)",
+  "tiempo": "Si hay tiempo o en preguntas",
+  "quien": "Leonardo",
+  "texto": [
+   "«Durante la preparación nos hicimos dos preguntas que creemos útiles: cómo ofreceríamos este servicio a la UNFV y cuál es el valor agregado de Diversey.»"
+  ],
+  "accion": "Usar después del cierre si sobra tiempo, o cuando el jurado pregunte por aplicación local o diferenciación."
+ },
+ "18": {
+  "titulo": "¿Cómo ofreceríamos este servicio a la UNFV?",
+  "tiempo": "≈ 1 min",
+  "quien": "Leonardo",
+  "texto": [
+   "«La UNFV no compraría productos de limpieza: compraría campus limpios y medibles, pagados por resultado. Hoy tiene facultades en varias sedes, sin una medición común, y la limpieza se controla con papel.»",
+   "«Ofrecemos los mismos tres niveles: Connect con sensores y un QR para que los estudiantes reporten; Outcome con un contrato de nivel de servicio, con bono o penalidad; y robots solo donde convenga.»",
+   "«Entramos con un piloto de tres meses en la FIIS, medimos la línea base y, con resultados, escalamos a las demás sedes por contratación pública, con el nivel de servicio en los términos de referencia.»"
+  ],
+  "accion": "Si preguntan por el personal: los datos sirven para reconocer, no para sancionar; sensores de uso, nunca cámaras en baños."
+ },
+ "19": {
+  "titulo": "¿Cuál es el valor agregado de Diversey?",
+  "tiempo": "≈ 1 min",
+  "quien": "Leonardo",
+  "texto": [
+   "«Lo que diferencia a Diversey no es su químico: es que puede garantizar y probar con datos que un espacio está limpio.»",
+   "«Tiene la oferta completa en un solo proveedor, casi cien años de conocimiento, más de 85.000 clientes, una tecnología con resultados medidos y, con Solenis, también agua y energía.»",
+   "«Para el cliente eso significa seguridad, ahorro, cumplimiento demostrable y mejor experiencia. Nuestra propuesta convierte esa capacidad en su modelo de negocio: la fortaleza ya existía, pero no se estaba cobrando.»"
+  ],
+  "accion": ""
+ },
+ "20": {
   "titulo": "Anexo 1 · Supuestos",
   "tiempo": "Respaldo",
   "quien": "Leonardo",
@@ -179,7 +210,7 @@
   ],
   "accion": "Solo si el jurado pregunta."
  },
- "18": {
+ "21": {
   "titulo": "Anexo 2 · Fuentes",
   "tiempo": "Respaldo",
   "quien": "Leonardo",
@@ -188,7 +219,7 @@
   ],
   "accion": "Solo si el jurado pregunta."
  },
- "19": {
+ "22": {
   "titulo": "Anexo 3 · VAN a 5 años",
   "tiempo": "Respaldo",
   "quien": "Leonardo",
@@ -197,7 +228,7 @@
   ],
   "accion": "Solo si el jurado pregunta."
  },
- "20": {
+ "23": {
   "titulo": "Anexo 4 · Método",
   "tiempo": "Respaldo",
   "quien": "Leonardo",
@@ -206,7 +237,7 @@
   ],
   "accion": "Solo si el jurado pregunta."
  },
- "21": {
+ "24": {
   "titulo": "Anexo 5 · Competencia",
   "tiempo": "Respaldo",
   "quien": "Leonardo",

@@ -66,7 +66,7 @@
     <div id="demo"><h3>Demo en vivo</h3><div id="demoText"></div></div>
   </section>
   <aside>
-    <div><div class="lbl">Se está mostrando · <span id="count">1 / 21</span></div><img id="cur" alt="Diapositiva actual"></div>
+    <div><div class="lbl">Se está mostrando · <span id="count">1 / 24</span></div><img id="cur" alt="Diapositiva actual"></div>
     <div class="row">
       <button class="big" id="prev" type="button">◀ Anterior</button>
       <button class="big primary" id="next" type="button">Siguiente ▶</button>
@@ -77,7 +77,7 @@
       <button id="lay" type="button">Cambiar diseño</button>
     </div>
     <div><div class="lbl">Siguiente</div><img id="nxt" alt="Diapositiva siguiente"></div>
-    <div id="help">Teclado: → / Espacio siguiente · ← anterior · número + Enter para saltar (p. ej. 19 Enter) · S simulador</div>
+    <div id="help">Teclado: → / Espacio siguiente · ← anterior · número + Enter para saltar (p. ej. 22 Enter) · S simulador</div>
   </aside>
 </main>
 
@@ -95,7 +95,7 @@
 
 <script>
 {
-  const N = 21, src = (i) => `slides/s-${String(i).padStart(2, "0")}.jpg?v=5`;
+  const N = 24, src = (i) => `slides/s-${String(i).padStart(2, "0")}.jpg?v=6`;
   let i = 1, NOTES = {}, typed = "", t0 = null, acc = 0, tick, simOpen = false, camsOn = true, presWin = null, lastPing = 0;
   const $ = (id) => document.getElementById(id);
   const ch = new BroadcastChannel("diversey-pres");
@@ -171,7 +171,7 @@
     else if (k.toLowerCase() === "s") $("sim").click();
   });
 
-  fetch("notas.json?v=2").then((r) => r.json()).then((d) => { NOTES = d; render(); }).catch(() => { $("ntitle").textContent = "No se pudieron cargar las notas: recarga la página."; });
+  fetch("notas.json?v=3").then((r) => r.json()).then((d) => { NOTES = d; render(); }).catch(() => { $("ntitle").textContent = "No se pudieron cargar las notas: recarga la página."; });
   render(); draw(); status();
   $("guide").classList.add("open");
 }
