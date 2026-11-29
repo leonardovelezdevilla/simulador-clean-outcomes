@@ -13,20 +13,22 @@
   #slide { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
   #top { position: absolute; left: 2%; top: 2.6%; color: #C9D6E2; font-size: 1.25cqw; letter-spacing: .02em; transition: opacity .3s; }
   #top b { color: #fff; }
-  #name { position: absolute; left: 83.2%; width: 15.6%; top: 87.5%; text-align: center; color: #fff; font-size: 1.1cqw; line-height: 1.3; transition: opacity .3s; }
-  #name span { color: #5FD3C9; display: block; font-size: .95cqw; }
+  .name { position: absolute; left: 83.2%; width: 15.6%; text-align: center; color: #fff; font-size: 1.1cqw; line-height: 1.3; transition: opacity .3s; }
+  .name span { color: #5FD3C9; display: block; font-size: .95cqw; }
+  #nameL { top: 84.5%; } #nameJ { top: 39%; }
   /* Diseño «presentador»: diapositiva al 80 % y cámara al costado, sin tapar nada */
   .pres #box { left: 2%; top: 8.5%; width: 80%; height: 80%; }
-  .pres #cam { left: 84.2%; top: 58%; width: 13.8%; }
+  .pres .cam { left: 84.6%; width: 13%; }
+  .pres #camJ { top: 15%; } .pres #camL { top: 60.5%; }
   /* Diseño «completo»: diapositiva a pantalla completa y cámara pequeña encima */
   .full #box { left: 0; top: 0; width: 100%; height: 100%; box-shadow: none; }
-  .full #cam { width: 12%; }
-  .full #top, .full #name { opacity: 0; }
+  .full .cam { width: 11%; }
+  .full #top, .full .name { opacity: 0; }
   /* Cámara del expositor (VDO.Ninja) */
-  #cam { position: absolute; aspect-ratio: 1; z-index: 3; border-radius: 50%; overflow: hidden; background: #0B2545;
+  .cam { position: absolute; aspect-ratio: 1; z-index: 3; border-radius: 50%; overflow: hidden; background: #0B2545;
          box-shadow: 0 0 0 4px #fff, 0 6px 24px rgba(0,0,0,.35); transition: left .35s ease, top .35s ease, opacity .25s; }
-  #cam iframe { position: absolute; inset: -12%; width: 124%; height: 124%; border: 0; pointer-events: none; }
-  #cam.hidden { opacity: 0; }
+  .cam iframe { position: absolute; inset: -12%; width: 124%; height: 124%; border: 0; pointer-events: none; }
+  .cam.hidden { opacity: 0; }
   /* Simulador incrustado */
   #sim { position: absolute; inset: 0; background: #fff; display: none; }
   #simClose { position: absolute; top: 1.2%; right: 1.2%; font: 600 clamp(11px, 1vw, 15px) "Segoe UI", Calibri, Arial; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: .5em 1em; cursor: pointer; }
@@ -58,8 +60,10 @@
     <div id="sim"><iframe title="Simulador Clean Outcomes"></iframe><button id="simClose" type="button">Volver a la presentación</button></div>
     <button id="simBtn" type="button">Abrir simulador en vivo</button>
   </div>
-  <div id="name">Leonardo Vélez de Villa<span>Expositor</span></div>
-  <div id="cam"><iframe title="Cámara del expositor" allow="autoplay; fullscreen" ></iframe></div>
+  <div class="cam" id="camJ"><iframe title="Cámara de Jefferson Cabello" allow="autoplay; fullscreen"></iframe></div>
+  <div class="name" id="nameJ">Jefferson Cabello<span>Expositor</span></div>
+  <div class="cam" id="camL"><iframe title="Cámara de Leonardo Vélez de Villa" allow="autoplay; fullscreen"></iframe></div>
+  <div class="name" id="nameL">Leonardo Vélez de Villa<span>Expositor</span></div>
 </div>
 
 <div id="bar" role="toolbar" aria-label="Controles de la presentación">
@@ -67,7 +71,7 @@
   <span id="count">1 / 21</span>
   <button id="next" type="button" aria-label="Siguiente">▶</button>
   <button id="bSim" type="button">Simulador (S)</button>
-  <button id="bCam" type="button">Cámara (C)</button>
+  <button id="bCam" type="button">Cámaras (C)</button>
   <button id="bLay" type="button">Diseño (L)</button>
   <button id="bPos" type="button">Mover cámara (M)</button>
   <button id="bFull" type="button">Pantalla completa (F)</button>
@@ -78,8 +82,8 @@
   <h2>Atajos de teclado</h2>
   <kbd>→</kbd> <kbd>Espacio</kbd> <kbd>Clic</kbd> siguiente · <kbd>←</kbd> anterior<br>
   <kbd>F</kbd> pantalla completa · <kbd>S</kbd> abrir/cerrar simulador · <kbd>Esc</kbd> cerrar simulador<br>
-  <kbd>C</kbd> mostrar/ocultar cámara · <kbd>L</kbd> cambiar diseño (cámara al costado / diapositiva completa)<br>
-  <kbd>M</kbd> mover la cámara de esquina (en diseño completo)<br>
+  <kbd>C</kbd> mostrar/ocultar las cámaras · <kbd>L</kbd> cambiar diseño (cámara al costado / diapositiva completa)<br>
+  <kbd>M</kbd> mover las cámaras de lado (en diseño completo)<br>
   Ir a una diapositiva: escribir el número y <kbd>Enter</kbd> (p. ej. <kbd>1</kbd><kbd>9</kbd><kbd>Enter</kbd>)<br>
   Diapositivas 17 a 21: anexo de respaldo para preguntas.<br><br>
   <kbd>?</kbd> cerrar esta ayuda
@@ -88,18 +92,20 @@
 <script>
 {
   const N = 21;
-  const STREAM = new URLSearchParams(location.search).get("cam") || "lvdva5c79e8e";
-  const CAM_URL = `https://vdo.ninja/?view=${encodeURIComponent(STREAM)}&solo&cleanoutput&noaudio&cover&transparent`;
+  const camUrl = (id) => `https://vdo.ninja/?view=${id}&solo&cleanoutput&noaudio&cover&transparent`;
   const SIM_URL = "https://simulador-clean-outcomes.vercel.app/";
   const SIM_SLIDE = 10;
   const src = (i) => `slides/s-${String(i).padStart(2, "0")}.jpg`;
   // Posiciones de la cámara en % del escenario (x, y de la esquina superior izquierda)
-  const POS = [[86.5, 65], [86.5, 12], [1.5, 65]];
+  const POS = [{ J: [87.5, 4], L: [87.5, 70] }, { J: [1.5, 4], L: [1.5, 70] }];
   let i = 1, pos = 0, typed = "", hideT;
 
-  const stage = document.getElementById("stage"), img = document.getElementById("slide"), cam = document.getElementById("cam");
+  const stage = document.getElementById("stage"), img = document.getElementById("slide");
+  const camJ = document.getElementById("camJ"), camL = document.getElementById("camL");
   const sim = document.getElementById("sim"), simBtn = document.getElementById("simBtn"), bar = document.getElementById("bar"), help = document.getElementById("help");
-  cam.querySelector("iframe").src = CAM_URL;
+  camJ.querySelector("iframe").src = camUrl("jcabda2dccc8");
+  camL.querySelector("iframe").src = camUrl("lvdva5c79e8e");
+  const toggleCams = () => { camJ.classList.toggle("hidden"); camL.classList.toggle("hidden"); };
 
   for (let k = 1; k <= N; k++) { const p = new Image(); p.src = src(k); }   // precarga
 
@@ -110,7 +116,7 @@
   }
   function placeCam() {
     const isFull = stage.classList.contains("full");
-    cam.style.left = isFull ? POS[pos][0] + "%" : ""; cam.style.top = isFull ? POS[pos][1] + "%" : "";
+    for (const [el, k] of [[camJ, "J"], [camL, "L"]]) { el.style.left = isFull ? POS[pos][k][0] + "%" : ""; el.style.top = isFull ? POS[pos][k][1] + "%" : ""; }
   }
   function layout() { stage.classList.toggle("full"); stage.classList.toggle("pres"); placeCam(); }
   function show(n) {
@@ -132,7 +138,7 @@
   document.getElementById("prev").onclick = () => show(i - 1);
   document.getElementById("next").onclick = () => show(i + 1);
   document.getElementById("bSim").onclick = () => toggleSim();
-  document.getElementById("bCam").onclick = () => cam.classList.toggle("hidden");
+  document.getElementById("bCam").onclick = toggleCams;
   document.getElementById("bLay").onclick = layout;
   document.getElementById("simClose").onclick = () => { toggleSim(false); document.body.focus(); };
   document.getElementById("bPos").onclick = () => { pos = (pos + 1) % POS.length; placeCam(); };
@@ -154,7 +160,7 @@
     else if (k.toLowerCase() === "f") full();
     else if (k.toLowerCase() === "s") toggleSim();
     else if (k === "Escape") { toggleSim(false); help.classList.remove("open"); }
-    else if (k.toLowerCase() === "c") cam.classList.toggle("hidden");
+    else if (k.toLowerCase() === "c") toggleCams();
     else if (k.toLowerCase() === "l") layout();
     else if (k.toLowerCase() === "m") { pos = (pos + 1) % POS.length; placeCam(); }
     else if (k === "?") help.classList.toggle("open");
