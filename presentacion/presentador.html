@@ -73,7 +73,7 @@
     </div>
     <div class="row">
       <button id="sim" type="button">Abrir simulador</button>
-      <button id="cams" type="button">Ocultar cámaras</button>
+      <button id="cams" type="button">Ocultar cámara</button>
       <button id="lay" type="button">Cambiar diseño</button>
     </div>
     <div><div class="lbl">Siguiente</div><img id="nxt" alt="Diapositiva siguiente"></div>
@@ -84,7 +84,7 @@
 <div id="guide" role="dialog" aria-label="Cómo usar la vista del presentador"><div>
   <h2>Cómo presentar en Teams</h2>
   <ol>
-    <li>Pulsa <b>«Abrir ventana para compartir»</b>. Se abre una ventana aparte con la presentación y las cámaras.</li>
+    <li>Pulsa <b>«Abrir ventana para compartir»</b>. Se abre una ventana aparte con la presentación y tu cámara.</li>
     <li>En Teams: <b>Compartir → Ventana</b> y elige la ventana <b>«Diversey 2027+ · Presentación»</b>. No compartas la pantalla completa.</li>
     <li>Pon esta vista del presentador encima o a un lado. El público solo ve la ventana compartida, nunca tus notas.</li>
     <li>No minimices la ventana compartida (puede quedar detrás de esta). Si la minimizas, Teams deja de enviarla.</li>
@@ -110,7 +110,7 @@
     $("ntime").textContent = n.tiempo || "";
     const who = n.quien || "";
     $("nwho").textContent = who;
-    $("nwho").className = "tag " + (/Leonardo/.test(who) ? "me" : /Jefferson/.test(who) ? "other" : "");
+    $("nwho").className = "tag " + (/Leonardo/.test(who) ? "me" : "");
     $("ntitle").textContent = `${i} · ${n.titulo || ""}`;
     $("ntext").innerHTML = (n.texto || []).map((p) => `<p>${esc(p)}</p>`).join("");
     $("naction").textContent = n.accion ? "Acción: " + n.accion : "";
@@ -118,7 +118,7 @@
     $("demo").style.display = d ? "block" : "none";
     if (d) $("demoText").innerHTML = d.texto.map((p) => `<p>${esc(p)}</p>`).join("") + `<p style="font-size:15px;color:#5A6B7B"><i>${esc(d.accion)}</i></p>`;
     $("sim").textContent = simOpen ? "Cerrar simulador" : "Abrir simulador";
-    $("cams").textContent = camsOn ? "Ocultar cámaras" : "Mostrar cámaras";
+    $("cams").textContent = camsOn ? "Ocultar cámara" : "Mostrar cámara";
   }
   function go(n) { i = Math.min(N, Math.max(1, n)); send({ cmd: "go", i }); if (!t0 && acc === 0 && i > 1) startT(); render(); }
 
@@ -171,7 +171,7 @@
     else if (k.toLowerCase() === "s") $("sim").click();
   });
 
-  fetch("notas.json?v=1").then((r) => r.json()).then((d) => { NOTES = d; render(); }).catch(() => { $("ntitle").textContent = "No se pudieron cargar las notas: recarga la página."; });
+  fetch("notas.json?v=2").then((r) => r.json()).then((d) => { NOTES = d; render(); }).catch(() => { $("ntitle").textContent = "No se pudieron cargar las notas: recarga la página."; });
   render(); draw(); status();
   $("guide").classList.add("open");
 }

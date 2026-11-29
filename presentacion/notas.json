@@ -2,31 +2,31 @@
  "1": {
   "titulo": "Portada",
   "tiempo": "0:00 – 0:30",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«Buenos días. En marzo de 2017, Ilham Kadri, la CEO de Diversey, tenía la tecnología correcta y clientes que querían probarla… pero que no firmaban. Hoy venimos a explicar por qué, y a proponer el modelo que convierte el Internet of Clean en dinero.»",
-   "«Somos estudiantes del curso Simulación de Sistemas; yo soy Leonardo Vélez de Villa y me acompaña Jefferson Cabello.»"
+   "«Soy Leonardo Vélez de Villa y presento la propuesta del Grupo 5 del curso Simulación de Sistemas.»"
   ],
   "accion": "Mirar al jurado, no a la pantalla. Pausa de un segundo antes de «pero que no firmaban»."
  },
  "2": {
   "titulo": "La respuesta en una diapositiva",
   "tiempo": "0:30 – 1:40",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«Empezamos por la conclusión: recomendamos que Diversey cobre por limpieza demostrada, no por litros vendidos.»",
    "«Simulamos 10.000 futuros posibles. Con nuestra estrategia, el valor creado es de 247 millones de dólares en el escenario central y es positivo en el 91 % de los casos. Seguir como hoy pierde valor en todos.»",
    "«Para lograrlo, tres decisiones: contratos por resultado, datos e inteligencia artificial como producto, y vendedores pagados por el valor que generan, no por el volumen de químico.»",
-   "«Vamos a responder las tres preguntas del caso en orden: qué transformación digital ofrece Diversey, cómo cambia su estrategia y qué proceso de simulación usamos para establecer la nueva estrategia. Jefferson empieza con la primera.»"
+   "«Vamos a responder las tres preguntas del caso en orden: qué transformación digital ofrece Diversey, cómo cambia su estrategia y qué proceso de simulación usamos para establecer la nueva estrategia. Empiezo por la primera.»"
   ],
   "accion": "Señalar las tres cifras de izquierda a derecha y luego la línea de las 3 preguntas, debajo del título. Cerrar con la frase puente."
  },
  "3": {
   "titulo": "La transformación digital",
   "tiempo": "1:40 – 2:40",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
-   "«Gracias. Primera pregunta del caso: ¿qué transformación digital ofrece Diversey a sus clientes? El Internet of Clean convierte cada acto de limpieza en un dato. Lo vemos en las tres dimensiones que pide el caso: negocio, tecnología y personas.»",
+   "«Primera pregunta del caso: ¿qué transformación digital ofrece Diversey a sus clientes? El Internet of Clean convierte cada acto de limpieza en un dato. Lo vemos en las tres dimensiones que pide el caso: negocio, tecnología y personas.»",
    "«En el negocio: Diversey pasa de vender productos a vender conocimiento: monitoreo, cumplimiento y menos infecciones. En la tecnología: sensores conectados a una plataforma en la nube y siete soluciones, desde SmartView hasta los robots Taski. Y en las personas: limpiadores con tareas visibles, supervisores que deciden en tiempo real y vendedores que deben pasar a ser asesores.»",
    "«La cadena de abajo lo resume: sensor, conectividad, nube, personas y una mejor decisión.»"
   ],
@@ -35,7 +35,7 @@
  "4": {
   "titulo": "La evidencia",
   "tiempo": "2:40 – 3:30",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«Y esto funciona. Un hotel de 460 habitaciones bajó 20 % el agua, 25 % la energía y 35 % los químicos. Una franquicia de comida rápida ahorró 12.600 dólares por local al año y recuperó la inversión en 8 meses. En hospitales, cada euro en higiene puede ahorrar hasta seis en infecciones.»",
    "«Pero miren de nuevo esta barra: menos 35 % de químicos. ¿Quién pierde ese 35 %?»"
@@ -45,18 +45,18 @@
  "5": {
   "titulo": "La paradoja",
   "tiempo": "3:30 – 4:40",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«Lo pierde Diversey. Y eso nos lleva a la segunda pregunta del caso: ¿cómo cambia la estrategia de Diversey con esta transformación? Empieza por nuestro hallazgo central: cuanto mejor funciona el IoC, menos químico vende Diversey, porque cobra por litro.»",
    "«De ahí salen cuatro causas: no hay un precio por el resultado; los vendedores cobran comisión por volumen y pierden si venden IoC; se venden siete productos sueltos en lugar de una promesa; y hay barreras de personas y de privacidad de datos.»",
-   "«La tecnología no era el problema. El modelo de negocio sí. Leonardo les explica cómo lo cambiamos.»"
+   "«La tecnología no era el problema. El modelo de negocio sí. Veamos cómo lo cambiamos.»"
   ],
   "accion": "Señalar el «−35 %» al empezar. La última frase es la puente."
  },
  "6": {
   "titulo": "Cómo cambia la estrategia",
   "tiempo": "4:40 – 5:40",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«La respuesta a la segunda pregunta es que el giro es completo: de vender químicos a vender resultados medidos; de un modelo lineal a una plataforma que aprende con cada sitio; de vender por pedido a contratos de varios años; y de medir litros a medir ahorro documentado.»",
    "«Y el mercado ya lo validó: Ecolab, su gran competidor, vende cerca de 400 millones al año en su negocio digital y crece más de 20 %. Diversey, además, hoy es parte de Solenis, lo que le permite vender agua y energía al mismo cliente.»"
@@ -66,7 +66,7 @@
  "7": {
   "titulo": "Misión, cliente, oferta y organización",
   "tiempo": "5:40 – 6:40",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«Tercera pregunta del caso: ¿qué nueva estrategia proponemos para 2027 en adelante y con qué proceso de simulación la establecemos? Empiezo por la estrategia. Nuestra misión: garantizar espacios higiénicos y seguros, demostrados con datos, usando menos agua, químicos y horas.»",
    "«Nos dirigimos a quien más pierde si la higiene falla: hospitales, alimentos y comida rápida, hoteles y operadores multi-sede, empezando por Europa y Latinoamérica, donde Diversey es número uno.»",
@@ -77,7 +77,7 @@
  "8": {
   "titulo": "La oferta",
   "tiempo": "6:40 – 7:30",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«Tres niveles. Connect, para ver: sensores y tableros por unos 350 dólares al mes por sitio. Outcome, el corazón: una cuota fija más una parte del ahorro, con un acuerdo de nivel de servicio de higiene y el hardware financiado por Diversey, así que el cliente no invierte nada. Y Autonomous, robots como servicio.»",
    "«Todo unido por un copiloto de IA que predice riesgos y prueba el cumplimiento. Eso es lo difícil de copiar.»"
@@ -87,25 +87,25 @@
  "9": {
   "titulo": "¿Por qué gana dinero?",
   "tiempo": "7:30 – 8:45",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«La pregunta clave: ¿por qué los ingresos superan a los costos? Un sitio típico ahorra 18.000 dólares al año, sobre todo en horas de trabajo, que son el mayor costo de limpiar.»",
    "«El cliente se queda con 7.900 y nos paga 10.100. Perdemos 5.000 de químico, pero ganamos 5.100 netos con mejor margen. El hardware se recupera en unos cinco meses, y con unos 6.800 sitios cubrimos el costo fijo de la plataforma.»",
-   "«¿Y cuánto vale esto en total y con qué riesgo? Para eso simulamos. Jefferson.»"
+   "«¿Y cuánto vale esto en total y con qué riesgo? Para eso simulamos.»"
   ],
   "accion": "Recorrer las barras de arriba hacia abajo, como una historia."
  },
  "10": {
   "titulo": "Proceso de simulación",
   "tiempo": "8:45 – 9:30",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«Para establecer esta estrategia seguimos un proceso de simulación de seis pasos. La técnica es Monte Carlo, pero el método completo es este: definimos la pregunta, fijamos 29 variables con un rango mínimo, probable y máximo, construimos el modelo de adopción con la curva de Bass y el de caja, lo corrimos 10.000 veces, lo validamos contra los casos reales y decidimos con probabilidades.»",
    "«Y no tienen que creernos: lo pueden mover ustedes mismos.»"
   ],
-  "accion": "Al decir la última frase, la compañera pulsa «Abrir simulador en vivo» (ver sección 4).",
+  "accion": "Al decir la última frase, Leonardo pulsa «Abrir simulador» en la vista del presentador (ver sección 4).",
   "demo": {
-   "quien": "Expositor 2 (Jefferson)",
+   "quien": "Leonardo",
    "texto": [
     "«Este es el modelo funcionando. Si la adopción es más lenta —muevo esta palanca— el valor cae y la probabilidad baja. Si controlamos el costo fijo, se recupera. La velocidad de adopción es la variable que más pesa, y por eso nuestras recomendaciones empiezan por ahí.»"
    ],
@@ -115,7 +115,7 @@
  "11": {
   "titulo": "Resultados",
   "tiempo": "10:15 – 11:00",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«En el caso base: 247 millones de valor, positivo en el 91 % de los escenarios. Seguir como hoy pierde en todos: paga una plataforma, regala el ahorro y no cobra nada.»",
    "«Y somos transparentes: si miramos solo cinco años, el valor es negativo, −71 millones, porque es una apuesta de plataforma. El valor está en la base recurrente después de 2031. Por eso la inversión se libera por etapas.»"
@@ -125,7 +125,7 @@
  "12": {
   "titulo": "Ingresos y caja",
   "tiempo": "11:00 – 11:45",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«Los ingresos nuevos llegan a 176 millones en 2031, impulsados por la plataforma y la cuota por resultado. La barra gris es el químico que dejamos de vender; aun así, el neto crece. La caja es positiva desde 2030 y la necesidad máxima de financiamiento es de 120 millones.»"
   ],
@@ -134,17 +134,17 @@
  "13": {
   "titulo": "Qué decide el éxito",
   "tiempo": "11:45 – 12:30",
-  "quien": "Expositor 2 (Jefferson)",
+  "quien": "Leonardo",
   "texto": [
    "«La sensibilidad nos dice dónde poner el dinero: la velocidad de adopción y el costo fijo pesan más que cualquier otra variable, seguidas por el precio y la parte del ahorro que cobramos.»",
-   "«Con esto claro, Leonardo cierra con nuestras recomendaciones.»"
+   "«Con esto claro, paso a nuestras recomendaciones.»"
   ],
   "accion": ""
  },
  "14": {
   "titulo": "Qué recomendamos y en qué invertir",
   "tiempo": "12:30 – 13:30",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«Invertir 60 millones en 2027: la mayor parte en la plataforma de datos e IA y en el nuevo modelo comercial. La hoja de ruta: pilotos en 2027, escalar en 2028, robots y agua en 2029 y una plataforma abierta en 2030.»",
    "«Y solo escalamos si los pilotos cumplen: al menos 15 % de ahorro documentado, menos de 10 % de fuga de clientes y 3.800 sitios a fines de 2028.»"
@@ -154,7 +154,7 @@
  "15": {
   "titulo": "Personas y riesgos",
   "tiempo": "13:30 – 14:15",
-  "quien": "Expositor 1 (Leonardo)",
+  "quien": "Leonardo",
   "texto": [
    "«La transformación se gana o se pierde con las personas. En Sant Pau, los limpiadores pasaron del rechazo a la satisfacción: usamos los datos para reconocer, no para castigar. Alineamos a los vendedores con comisiones por valor. Y protegemos la privacidad desde el diseño.»"
   ],
@@ -163,17 +163,17 @@
  "16": {
   "titulo": "Cierre",
   "tiempo": "14:15 – 15:00",
-  "quien": "Jefferson → Leonardo",
+  "quien": "Leonardo",
   "texto": [
-   "Jefferson: «Pedimos tres decisiones: aprobar 60 millones para 2027, lanzar tres pilotos en seis meses y cambiar las comisiones de venta en el primer trimestre.»",
-   "Leonardo: «Kadri preguntó cómo monetizar el Internet of Clean. Nuestra respuesta: Diversey no debe competir por vender el mejor químico, sino por garantizar el espacio más limpio. Gracias.»"
+   "«Pedimos tres decisiones: aprobar 60 millones para 2027, lanzar tres pilotos en seis meses y cambiar las comisiones de venta en el primer trimestre.»",
+   "«Kadri preguntó cómo monetizar el Internet of Clean. Nuestra respuesta: Diversey no debe competir por vender el mejor químico, sino por garantizar el espacio más limpio. Gracias.»"
   ],
-  "accion": "Ambos al frente. Silencio de dos segundos antes de «Gracias»."
+  "accion": "Mirar a la cámara. Silencio de dos segundos antes de «Gracias»."
  },
  "17": {
   "titulo": "Anexo 1 · Supuestos",
   "tiempo": "Respaldo",
-  "quien": "Quien responda",
+  "quien": "Leonardo",
   "texto": [
    "Usar si preguntan de dónde salen los números. Mensaje: los supuestos que más pesan (ahorro en horas y canibalización) están anclados en resultados del propio caso; los demás son supuestos del equipo con rango, y la simulación prueba todo el rango."
   ],
@@ -182,7 +182,7 @@
  "18": {
   "titulo": "Anexo 2 · Fuentes",
   "tiempo": "Respaldo",
-  "quien": "Quien responda",
+  "quien": "Leonardo",
   "texto": [
    "Usar si preguntan qué es dato y qué es supuesto. Fuentes externas: Diversey 10-K 2022 (SEC); Solenis, comunicados 2023 y 2025; Ecolab, resultados 4T 2025 y 3T 2026; Mordor Intelligence 2025; OMS 2024."
   ],
@@ -191,7 +191,7 @@
  "19": {
   "titulo": "Anexo 3 · VAN a 5 años",
   "tiempo": "Respaldo",
-  "quien": "Quien responda",
+  "quien": "Leonardo",
   "texto": [
    "Respuesta corta: «Sí, a cinco años es −71 millones. Es una plataforma: la caja ya es +41 millones en 2031 y crece. Por eso pedimos invertir por etapas, con salida si los pilotos fallan»."
   ],
@@ -200,7 +200,7 @@
  "20": {
   "titulo": "Anexo 4 · Método",
   "tiempo": "Respaldo",
-  "quien": "Quien responda",
+  "quien": "Leonardo",
   "texto": [
    "Usar si preguntan por el método. Idea clave: no damos un número, damos una distribución; por eso podemos decir 91 % de probabilidad."
   ],
@@ -209,7 +209,7 @@
  "21": {
   "titulo": "Anexo 5 · Competencia",
   "tiempo": "Respaldo",
-  "quien": "Quien responda",
+  "quien": "Leonardo",
   "texto": [
    "Usar si preguntan «¿y si Ecolab copia?». Respuesta: la tecnología sola no diferencia; diferencia el modelo de cobro, la base instalada y la oferta conjunta con Solenis."
   ],
